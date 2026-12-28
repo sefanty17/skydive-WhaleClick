@@ -1,0 +1,19 @@
+skydive-WhaleClick
+Copyright 2026 skydive-WhaleClick contributors
+
+The original software code of this project is licensed under the
+Apache License, Version 2.0. See LICENSE.
+
+MiniSkydive
+https://github.com/MiG-NJU/MiniSkydive
+Revision 3979e60fe35ad90b97a7f3c2ac1d9ec3cab85453
+MiniSkydive is separately obtained under the Apache License, Version 2.0.
+This project adds the pixel whale desktop interface, animation and
+interaction layer. The upstream checkout is not bundled here.
+
+Third-party assets and marks
+The pixel whale artwork, icons and illustrations reference the DeepSeek
+whale design. No third-party trademark or artwork rights are granted
+by this project. This independent project is not affiliated with or
+endorsed by DeepSeek. The third-party dependencies and speech models
+obtained separately are subject to their respective licenses.

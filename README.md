@@ -8,7 +8,7 @@
   <a href="#看它动手">实机演示</a>　·　
   <a href="#先试试手感">角色预览</a>　·　
   <a href="docs/windows.md">Windows 安装指南</a>　·　
-  <a href="#使用与隐私">使用与隐私</a>
+  <a href="#使用与隐私">使用与隐私</a>　·　<a href="#开源许可">Apache 2.0</a>
 </p>
 
 ## 看它动手
@@ -29,9 +29,11 @@
 
 ## 先试试手感
 
-使用 Node.js 24，在仓库根目录执行以下命令。
+安装 Git 和 Node.js 24，在准备放置项目的目录中执行以下命令。已有源码的用户可以从项目根目录直接运行最后两条命令。
 
 ```powershell
+git clone https://github.com/sefanty17/skydive-WhaleClick.git
+cd skydive-WhaleClick
 npm ci
 npm run dev
 ```
@@ -55,8 +57,12 @@ npm run dev
 
 修改前端后，可运行 `npm test` 和 `npm run build` 检查交互逻辑、类型与构建结果。
 
-## 来源与使用范围
+## 开源许可
+
+本项目的原创软件代码采用 [Apache License 2.0](LICENSE) 发布。欢迎使用、修改和分发。再发布时请附上许可证、保留适用声明，并标明你修改过的文件。项目来源及素材说明见 [NOTICE](NOTICE)。
+
+### 上游与素材
 
 - 原生会话及 Windows 执行器依赖 [MiG-NJU/MiniSkydive 固定提交](https://github.com/MiG-NJU/MiniSkydive/tree/3979e60fe35ad90b97a7f3c2ac1d9ec3cab85453)，按其 [Apache 2.0 许可](https://github.com/MiG-NJU/MiniSkydive/blob/3979e60fe35ad90b97a7f3c2ac1d9ec3cab85453/LICENSE) 单独获取。适配代码位于 `scripts/`、`src/` 和 `src-tauri/`。
 - 语音准备脚本单独获取 [SenseVoice 模型](https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17) 和 [Silero VAD](https://github.com/snakers4/silero-vad)。各外部依赖、模型和品牌权利分别归其权利人所有。
-- 蓝鲸像素造型和应用图标参考 DeepSeek 鲸鱼标识。本项目为个人独立适配，未取得该形象公开发布或授权第三方再使用的许可。当前仓库仅作私人保存，未为自有部分另行授予开源许可。
+- 大肥鱼的像素造型和应用图标参考 DeepSeek 鲸鱼标识。本项目由社区独立开发，未获 DeepSeek 官方授权或背书。代码许可证不授予第三方商标、标识或美术素材的权利。复用这些形象前，请单独确认相应授权。
