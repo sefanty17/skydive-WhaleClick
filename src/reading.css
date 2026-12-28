@@ -1,0 +1,143 @@
+.reading-card {
+  position: absolute;
+  z-index: 4;
+  top: 7px;
+  right: 10px;
+  left: 10px;
+  display: grid;
+  grid-template-rows: 22px minmax(39px, auto) 34px 24px;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid #bbd9d4;
+  border-radius: 16px;
+  background: #f8fdf9;
+  color: #355c59;
+  box-shadow: 0 4px 11px #38676125;
+  font-size: 12px;
+}
+
+.reading-card button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.reading-card button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.reading-header,
+.reading-header-actions,
+.reading-actions {
+  display: flex;
+  align-items: center;
+}
+
+.reading-header { justify-content: space-between; }
+.reading-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #2e7772;
+  font-size: 13px;
+}
+
+.reading-source {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6f8985;
+}
+
+.reading-header-actions { gap: 3px; }
+.reading-header-actions button {
+  padding: 3px 5px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 16px;
+  color: #547c77;
+  white-space: nowrap;
+}
+
+.reading-header-actions button:hover:not(:disabled) { background: #e0f1e9; }
+
+.reading-passage {
+  max-height: 48px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a8cfc5 transparent;
+  color: #243d3b;
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  letter-spacing: .08px;
+}
+
+.reading-card .reading-anchor {
+  display: inline;
+  max-width: 100%;
+  padding: 0 1px;
+  border-radius: 3px;
+  color: #355b55;
+  text-decoration: underline;
+  text-decoration-color: #d29c58;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.reading-anchor[aria-pressed="true"] {
+  background: #fcebcf;
+  color: #644216;
+  box-shadow: 0 0 0 1px #fcebcf;
+}
+
+.reading-anchor:hover { background: #fcf2df; }
+.reading-card button:focus-visible { outline-offset: 1px; }
+
+.reading-card[data-source="selection"] .reading-passage {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reading-card[data-source="selection"] .reading-anchor {
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.reading-response {
+  align-self: stretch;
+  padding: 3px 7px;
+  border-left: 2px solid #99c7b6;
+  border-radius: 4px;
+  background: #eaf6ef;
+  font-size: 11px;
+  line-height: 14px;
+  color: #3f6b5c;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.reading-actions { gap: 6px; }
+.reading-actions button {
+  min-width: 43px;
+  min-height: 23px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: #e3f1e9;
+  color: #36756a;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.reading-actions button:hover:not(:disabled) { background: #cee8dd; }
+.reading-actions .reading-pause { background: transparent; font-weight: 400; }
+.reading-phase { margin-left: auto; font-size: 11px; color: #688f81; white-space: nowrap; }
+
+.reading-card[data-phase="thinking"] .reading-response { color: #718e83; }
+.reading-card[data-phase="paused"] .reading-anchor[aria-pressed="true"] { opacity: .75; }

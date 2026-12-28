@@ -1,0 +1,93 @@
+html, body, #ink {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+#ink {
+  position: fixed;
+  inset: 0;
+  font: 600 clamp(16px, 1.35vw, 23px)/1.45 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+#ink svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  z-index: 1;
+}
+
+#ink .marker {
+  z-index: 0;
+  stroke-opacity: .48;
+}
+
+#ink .caption, #ink .label {
+  position: absolute;
+  width: max-content;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: .32em .7em;
+  color: #fff;
+  background: #112035f5;
+  border: 1px solid #ffffff35;
+  border-radius: .6em;
+  box-shadow: 0 3px 12px #09122426, 0 1px 2px #0912241c;
+}
+
+#ink .label {
+  z-index: 2;
+  max-width: min(32em, 100vw - 12px);
+  max-height: calc(100vh - 12px);
+  left: max(6px, var(--x));
+  top: max(6px, var(--y));
+  translate: min(0px, 100vw - var(--x) - 100% - 6px) min(0px, 100vh - var(--y) - 100% - 6px);
+}
+
+#ink .label[data-bg="light"] {
+  background: #fffffff7;
+  border-color: #12223820;
+}
+
+#ink .label[data-bg="off"] {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  text-shadow: 0 1px 3px #0c152750;
+}
+
+#ink .caption {
+  z-index: 3;
+  left: 50%;
+  bottom: max(60px, 8vh);
+  translate: -50% 0;
+  text-align: center;
+  padding: .48em 1em;
+  max-width: min(45em, 90vw);
+  max-height: 80vh;
+  font-size: 1.16em;
+  letter-spacing: .025em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #ink polyline { animation: write-stroke 220ms cubic-bezier(.32, .08, .28, 1); }
+  #ink .label, #ink .caption { animation: reveal-text 120ms ease-out; }
+}
+
+@keyframes write-stroke {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+
+@keyframes reveal-text {
+  from { opacity: 0; }
+}

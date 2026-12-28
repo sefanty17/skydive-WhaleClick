@@ -1,0 +1,17 @@
+#stage[data-character-model="pixel-whale"] > #character.character,
+#stage[data-character-model="pixel-whale"][data-body-contact="true"] > #character.character,
+#stage[data-character-model="pixel-whale"][data-reading="true"] > #character.character {
+  left: calc(50% - 96px);
+  top: 166px;
+  width: 192px;
+  height: 160px;
+  transform: none;
+}
+#stage[data-character-model="pixel-whale"] canvas[data-pixel-whale] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#stage[data-character-model="pixel-whale"] .ai-panel { bottom: 174px; }
+#stage[data-character-model="pixel-whale"] .speech { top: auto; bottom: 174px; }

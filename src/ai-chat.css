@@ -1,0 +1,167 @@
+/* Layout-only clearance for extra input rows; actions retain their own origin. */
+#stage[data-chat="true"]:not([data-body-contact="true"]):not([data-character-acting="true"]):not([data-mood="drag"]):not([data-silk="swing"]):not([data-silk="entrance"]) > #character {
+  translate: 0 calc(0px - var(--chat-role-lift, 0px));
+}
+
+.ai-composer {
+  position: absolute;
+  z-index: 4;
+  left: calc(50% - var(--composer-width, 178px) / 2);
+  bottom: 16px;
+  width: var(--composer-width, 178px);
+  height: var(--composer-height, 54px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 8px 7px 14px;
+  border: 1px solid #e3e0dd;
+  border-radius: 27px;
+  background: #fff;
+  color: #2d2c2a;
+  box-shadow: 0 6px 19px #302d2417, 0 1px 3px #302d240b;
+  transition: border-color .15s ease;
+}
+
+.ai-composer:focus-within { border-color: #cbc7c2; }
+
+#stage[data-chat-edge]:not([data-body-contact="true"]) .ai-composer {
+  left: var(--chat-left);
+  right: auto;
+  top: var(--chat-top);
+  bottom: auto;
+}
+
+#stage[data-chat-edge]:not([data-body-contact="true"]) .ai-panel {
+  left: var(--chat-panel-left);
+  top: var(--chat-panel-top);
+  bottom: auto;
+  transform: none;
+  min-width: 0;
+  max-width: var(--chat-panel-width);
+  padding-top: var(--chat-bubble-padding);
+  padding-bottom: var(--chat-bubble-padding);
+}
+
+#stage[data-chat-edge]:not([data-body-contact="true"]) .ai-bubble-text {
+  max-height: var(--chat-bubble-height);
+}
+
+#ai-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  max-height: 66px;
+  resize: none;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  color: #292826;
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  caret-color: #292826;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#ai-input::placeholder { color: #928f8b; opacity: 1; }
+#ai-input:disabled { opacity: .7; }
+
+.ai-composer button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color .14s ease, color .14s ease;
+}
+
+.ai-composer button:focus-visible { outline: 2px solid #b3ada6; outline-offset: 2px; }
+.ai-composer button:disabled { cursor: default; }
+
+#ai-voice { color: #454441; }
+#ai-voice:hover:not(:disabled) { background: #f4f3f1; }
+#ai-voice:disabled { color: #aaa7a2; }
+#ai-voice[data-state="listening"] { color: #a4483f; background: #faefec; }
+#ai-voice[data-state="starting"] { color: #946a1c; background: #fff3cf; box-shadow: inset 0 0 0 1px #e4c978; }
+#ai-voice[data-state="listening"] { box-shadow: inset 0 0 0 1px #dca79e; }
+#ai-voice[data-state="stopping"] { color: #a4483f; background: #faefec; }
+
+#ai-send {
+  width: 37px;
+  height: 37px;
+  color: #fff;
+  background: #292928;
+}
+#ai-send:hover:not(:disabled) { background: #111110; }
+#ai-send:disabled { background: #464543; }
+
+.ai-panel {
+  position: absolute;
+  z-index: 3;
+  bottom: 210px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 64px;
+  max-width: 310px;
+  padding: 8px 14px;
+  border: 1px solid #e5e1dd;
+  border-radius: 19px;
+  background: #fff;
+  color: #373531;
+  box-shadow: 0 5px 16px #302d2414, 0 1px 3px #302d2409;
+  animation: ai-bubble-in .16s ease-out;
+}
+
+
+.ai-panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  bottom: -6px;
+  left: calc(50% - 5px);
+  border: solid #e5e1dd;
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 3px 0;
+  background: white;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.ai-bubble-text {
+  max-height: 112px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #d6d1cb transparent;
+  overscroll-behavior: contain;
+  user-select: text;
+  -webkit-user-select: text;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#ai-reply { white-space: pre-wrap; }
+
+@keyframes ai-bubble-in {
+  from { opacity: 0; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-panel { animation: none; }
+  .ai-composer, .ai-composer button { transition: none; }
+}

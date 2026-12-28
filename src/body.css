@@ -1,0 +1,4 @@
+#stage[data-body-contact="true"] > :not(#character):not(#sight-indicator):not(.silk-layer) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

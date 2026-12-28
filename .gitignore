@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+.work/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+*.dpapi
+*.pem
+*.key
+本地运行/
+模型/
+perch-webview-data/

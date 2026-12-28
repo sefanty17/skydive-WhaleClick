@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大肥鱼 · 桌面伙伴</title>
+  </head>
+  <body>
+    <main id="stage" aria-label="大肥鱼的桌面">
+      <div id="speech" class="speech" role="status" aria-live="polite" hidden></div>
+
+      <button id="character" class="character" type="button" aria-label="与桌面伙伴互动" aria-description="点击互动，按住拖动，右键打开菜单">
+        <span id="character-host" aria-hidden="true"></span>
+      </button>
+
+      <section id="pet-menu" class="pet-menu" aria-label="桌面伙伴菜单" hidden>
+        <header class="menu-header">
+          <span class="menu-name">大肥鱼</span>
+          <button id="menu-close" class="menu-close" type="button" aria-label="关闭菜单" title="关闭菜单">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </button>
+        </header>
+        <button id="action-chat" class="menu-item menu-primary" type="button" hidden>返回聊天</button>
+        <button id="action-sight" class="menu-item menu-primary" type="button">暂停观察</button>
+        <button id="action-clear-chat" class="menu-item" type="button">清空对话</button>
+        <button id="action-read" class="menu-item" type="button">共读一句</button>
+        <button id="action-rest" class="menu-item" type="button">休息一下</button>
+        <button id="action-wave" class="menu-item" type="button">挥挥手</button>
+        <button id="action-topmost" class="menu-item" type="button" aria-pressed="true">
+          <span>窗口置顶</span><span class="menu-switch" aria-hidden="true"></span>
+        </button>
+        <button id="action-home" class="menu-item" type="button">回角落</button>
+        <div class="menu-divider" aria-hidden="true"></div>
+        <button id="action-exit" class="menu-item menu-exit" type="button">退出大肥鱼</button>
+      </section>
+
+      <button id="preview-restore" class="preview-restore" type="button" hidden>重新打开大肥鱼</button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
